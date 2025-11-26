@@ -1,0 +1,46 @@
+<div class="container mt-4">
+  <h1>All our Flats (<%= @flats.count %>)</h1>
+
+  <div class="row mt-4">
+    <% @flats.each do |flat| %>
+      <div class="col-12 col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+           <% if flat.image_url.present? %>
+            <%= image_tag flat.image_url, class: "card-img-top", alt: flat.name %>
+            <% else %>
+            <%= image_tag "https://via.placeholder.com/400x300?text=Flat+Photo", class: "card-img-top", alt: "Default flat photo" %>
+            <% end %>
+          <div class="card-body">
+            <h3 class="card-title"><%= flat.name %></h3>
+            <p class="card-text text-muted mb-3">
+              <%= flat.address %>
+            </p>
+
+            <div class="d-flex align-items-center gap-4">
+              <span>
+                <i class="fa fa-users me-1"></i>
+                <%= flat.number_of_guests %>
+              </span>
+              <span>
+                <i class="fa fa-eur me-1"></i>
+                <%= flat.price_per_night %>
+              </span>
+            </div>
+          </div>
+
+          <div class="card-footer bg-white border-0">
+            <span>
+              <%= link_to "More info", flat_path(flat), class: "text-primary" %>
+            </span>
+            <span>
+              <%= link_to "Edit", edit_flat_path(flat), class: "text-warning" %>
+            </span>
+            <span>
+              <%= link_to "Delete", flat_path(flat), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, rel: "nofollow", class: "text-danger"%>
+            </span>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

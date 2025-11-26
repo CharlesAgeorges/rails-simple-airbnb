@@ -1,0 +1,33 @@
+
+<div class="container mt-4 bg-light p-3" style="max-width: 400px;">
+  <h1>edit flat</h1>
+
+  <%= simple_form_for @flat do |f| %>
+    <%= f.error_notification %>
+
+    <div class="mb-3">
+      <%= f.input :name, label: "Flat name" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.input :address, label: "Address" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.input :description, as: :text, label: "Description" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.input :number_of_guests, label: "Number of guests", input_html: { min: 1 } %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.input :price_per_night, label: "Price per night (€)"%>
+    </div>
+
+    <span><%= f.button :submit, "Create Flat", class: "btn btn-primary" %></span>
+    <span><%= link_to "Cancel", flats_path, class: "btn btn-danger" %></span>
+
+  <% end %>
+
+</div>
